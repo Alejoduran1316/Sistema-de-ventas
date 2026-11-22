@@ -116,6 +116,7 @@
             button3.Text = "CATEGORIAS";
             button3.TextAlign = ContentAlignment.BottomCenter;
             button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
             // 
             // button2
             // 

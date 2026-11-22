@@ -42,6 +42,8 @@
             imageList2 = new ImageList(components);
             label4 = new Label();
             dataGridView1 = new DataGridView();
+            btnRegresar = new Button();
+            imageList3 = new ImageList(components);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -59,7 +61,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(12, 109);
+            label2.Location = new Point(13, 108);
             label2.Name = "label2";
             label2.Size = new Size(380, 45);
             label2.TabIndex = 1;
@@ -69,15 +71,16 @@
             // 
             comboBox1.BackColor = SystemColors.ControlDark;
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(12, 148);
+            comboBox1.Location = new Point(13, 148);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(380, 51);
             comboBox1.TabIndex = 3;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(482, 109);
+            label3.Location = new Point(462, 108);
             label3.Name = "label3";
             label3.Size = new Size(408, 45);
             label3.TabIndex = 4;
@@ -86,10 +89,11 @@
             // textBox1
             // 
             textBox1.BackColor = SystemColors.ControlDark;
-            textBox1.Location = new Point(482, 148);
+            textBox1.Location = new Point(462, 156);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(408, 43);
             textBox1.TabIndex = 5;
+            textBox1.TextChanged += textBox1_TextChanged;
             // 
             // button1
             // 
@@ -97,12 +101,13 @@
             button1.ForeColor = Color.Cornsilk;
             button1.ImageIndex = 0;
             button1.ImageList = imageList1;
-            button1.Location = new Point(398, 148);
+            button1.Location = new Point(399, 148);
             button1.Name = "button1";
             button1.Size = new Size(57, 51);
             button1.TabIndex = 6;
             button1.TextAlign = ContentAlignment.BottomCenter;
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // imageList1
             // 
@@ -118,21 +123,23 @@
             button2.ForeColor = SystemColors.ButtonFace;
             button2.ImageIndex = 1;
             button2.ImageList = imageList1;
-            button2.Location = new Point(896, 140);
+            button2.Location = new Point(876, 148);
             button2.Name = "button2";
             button2.Size = new Size(57, 51);
             button2.TabIndex = 7;
             button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // button3
             // 
             button3.ImageIndex = 0;
             button3.ImageList = imageList2;
-            button3.Location = new Point(971, 51);
+            button3.Location = new Point(993, 44);
             button3.Name = "button3";
             button3.Size = new Size(71, 83);
             button3.TabIndex = 8;
             button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
             // 
             // imageList2
             // 
@@ -144,7 +151,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(876, 9);
+            label4.Location = new Point(895, 9);
             label4.Name = "label4";
             label4.Size = new Size(276, 45);
             label4.TabIndex = 9;
@@ -153,11 +160,28 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(12, 218);
+            dataGridView1.Location = new Point(12, 239);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(1140, 333);
+            dataGridView1.Size = new Size(1140, 312);
             dataGridView1.TabIndex = 10;
+            // 
+            // btnRegresar
+            // 
+            btnRegresar.ImageIndex = 0;
+            btnRegresar.ImageList = imageList3;
+            btnRegresar.Location = new Point(982, 133);
+            btnRegresar.Name = "btnRegresar";
+            btnRegresar.Size = new Size(105, 99);
+            btnRegresar.TabIndex = 11;
+            btnRegresar.UseVisualStyleBackColor = true;
+            // 
+            // imageList3
+            // 
+            imageList3.ColorDepth = ColorDepth.Depth32Bit;
+            imageList3.ImageStream = (ImageListStreamer)resources.GetObject("imageList3.ImageStream");
+            imageList3.TransparentColor = Color.Transparent;
+            imageList3.Images.SetKeyName(0, "Regresar.png");
             // 
             // Categorias
             // 
@@ -165,9 +189,10 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonFace;
             ClientSize = new Size(1164, 563);
+            Controls.Add(btnRegresar);
+            Controls.Add(button3);
             Controls.Add(dataGridView1);
             Controls.Add(label4);
-            Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
             Controls.Add(textBox1);
@@ -198,5 +223,7 @@
         private ImageList imageList2;
         private Label label4;
         private DataGridView dataGridView1;
+        private Button btnRegresar;
+        private ImageList imageList3;
     }
 }

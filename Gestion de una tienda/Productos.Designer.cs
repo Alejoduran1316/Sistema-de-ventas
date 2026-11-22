@@ -50,6 +50,7 @@
             btnRegresar = new Button();
             btnActualizar = new Button();
             ((System.ComponentModel.ISupportInitialize)productosdgv).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)cantidadnum).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -122,7 +123,7 @@
             categoriacmb.ForeColor = Color.Black;
             categoriacmb.Location = new Point(12, 239);
             categoriacmb.Name = "categoriacmb";
-            categoriacmb.Size = new Size(315, 43);
+            categoriacmb.Size = new Size(315, 51);
             categoriacmb.TabIndex = 7;
             // 
             // label5
@@ -176,7 +177,7 @@
             proveedorcmb.ForeColor = Color.Black;
             proveedorcmb.Location = new Point(359, 239);
             proveedorcmb.Name = "proveedorcmb";
-            proveedorcmb.Size = new Size(315, 43);
+            proveedorcmb.Size = new Size(315, 51);
             proveedorcmb.TabIndex = 13;
             // 
             // btnRegistrar
@@ -210,6 +211,7 @@
             btnEliminar.Size = new Size(122, 116);
             btnEliminar.TabIndex = 15;
             btnEliminar.UseVisualStyleBackColor = true;
+            btnEliminar.Click += btnEliminar_Click_1;
             // 
             // btnRegresar
             // 
@@ -263,6 +265,7 @@
             Text = "Productos";
             Load += Productos_Load;
             ((System.ComponentModel.ISupportInitialize)productosdgv).EndInit();
+            ((System.ComponentModel.ISupportInitialize)cantidadnum).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

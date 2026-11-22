@@ -38,6 +38,11 @@ namespace Gestion_de_una_tienda
                 adaptador.Fill(tabla);
 
                 dataGridView1.DataSource = tabla;
+
+                dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+                dataGridView1.Columns["IdCategoria"].FillWeight = 50;
+                dataGridView1.Columns["Nombrecategoria"].FillWeight = 50;
             }
         }
 
@@ -146,14 +151,15 @@ namespace Gestion_de_una_tienda
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.CurrentRow == null ||
-                dataGridView1.CurrentRow.IsNewRow)
+            if (dataGridView1.CurrentRow == null)
             {
                 MessageBox.Show("Seleccione una categoría de la tabla.");
                 return;
             }
 
-            int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["IdCategoria"].Value);
+            int idCategoria = Convert.ToInt32(
+                dataGridView1.CurrentRow.Cells["IdCategoria"].Value
+            );
 
             DialogResult respuesta = MessageBox.Show(
                 "¿Está seguro de eliminar esta categoría?",
@@ -164,31 +170,41 @@ namespace Gestion_de_una_tienda
 
             if (respuesta == DialogResult.Yes)
             {
-                return;
-
-                using (SqlConnection conn = new SqlConnection(conexion))
+                try
                 {
-                    string consulta = "DELETE FROM Categorias WHERE IdCategoria = @id";
-
-                    SqlCommand comando = new SqlCommand(consulta, conn);
-
-                    comando.Parameters.AddWithValue("@id", id);
-
-                    conn.Open();
-
-                    try
+                    using (SqlConnection con = new SqlConnection(conexion))
                     {
-                        comando.ExecuteNonQuery();
-                        MessageBox.Show("Categoría eliminada correctamente.");
+                        con.Open();
+
+                        string consulta =
+                            "DELETE FROM Categorias WHERE IdCategoria = @id";
+
+                        using (SqlCommand cmd =
+                            new SqlCommand(consulta, con))
+                        {
+                            cmd.Parameters.Add("@id",
+                                SqlDbType.Int).Value = idCategoria;
+
+                            cmd.ExecuteNonQuery();
+                        }
                     }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Error al eliminar la categoría: " + ex.Message);
-                    }
+
+                    MessageBox.Show("Categoría eliminada correctamente.");
+
+                    textBox1.Clear();
+                    MostrarCategorias();
+                    CargarIds();
                 }
-
-                MostrarCategorias();
-                CargarIds();
+                catch (SqlException ex)
+                {
+                    MessageBox.Show(
+                        "No se pudo eliminar la categoría. Puede estar relacionada con productos.\n"
+                        + ex.Message,
+                        "Error al eliminar",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+                }
             }
         }
 

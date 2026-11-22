@@ -62,7 +62,8 @@ namespace Gestion_de_una_tienda
 
         private void button3_Click(object sender, EventArgs e)
         {
-
+            Categorias ventana = new Categorias();
+            ventana.ShowDialog();
         }
     }
 }

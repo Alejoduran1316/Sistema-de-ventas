@@ -388,5 +388,10 @@ namespace Gestion_de_una_tienda
         {
             this.Close();
         }
+
+        private void btnEliminar_Click_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

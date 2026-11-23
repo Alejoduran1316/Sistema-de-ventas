@@ -103,6 +103,7 @@
             radioButton2.TabStop = true;
             radioButton2.Text = "SALIDA";
             radioButton2.UseVisualStyleBackColor = true;
+            radioButton2.CheckedChanged += radioButton2_CheckedChanged;
             // 
             // radioButton1
             // 
@@ -114,6 +115,7 @@
             radioButton1.TabStop = true;
             radioButton1.Text = "ENTRADA";
             radioButton1.UseVisualStyleBackColor = true;
+            radioButton1.CheckedChanged += radioButton1_CheckedChanged;
             // 
             // label3
             // 
@@ -132,6 +134,7 @@
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(268, 51);
             comboBox1.TabIndex = 5;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // label4
             // 
@@ -149,6 +152,7 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(279, 43);
             textBox1.TabIndex = 7;
+            textBox1.TextChanged += textBox1_TextChanged;
             // 
             // label5
             // 
@@ -166,6 +170,7 @@
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(279, 43);
             textBox2.TabIndex = 9;
+            textBox2.TextChanged += textBox2_TextChanged;
             // 
             // btmRegresar
             // 
@@ -176,6 +181,7 @@
             btmRegresar.Size = new Size(121, 109);
             btmRegresar.TabIndex = 12;
             btmRegresar.UseVisualStyleBackColor = true;
+            btmRegresar.Click += btmRegresar_Click;
             // 
             // imageList1
             // 
@@ -195,6 +201,7 @@
             button3.Size = new Size(121, 105);
             button3.TabIndex = 13;
             button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
             // 
             // button4
             // 
@@ -205,6 +212,7 @@
             button4.Size = new Size(121, 105);
             button4.TabIndex = 14;
             button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
             // 
             // Movimientos
             // 

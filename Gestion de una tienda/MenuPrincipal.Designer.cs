@@ -87,6 +87,7 @@
             button4.Text = "MOVIMIENTOS";
             button4.TextAlign = ContentAlignment.BottomCenter;
             button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
             // 
             // button1
             // 

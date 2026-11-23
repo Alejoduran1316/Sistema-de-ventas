@@ -2,6 +2,7 @@ using System;
 using System.Linq.Expressions;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Gestion_de_una_tienda
 {
@@ -36,70 +37,88 @@ namespace Gestion_de_una_tienda
         //BOTON DE INGRESAR 
         private void btnIngresar_Click(object sender, EventArgs e)
         {
-            //OBTENER LOS VALORES USUARIO Y CLAVE DEL FORMULARIO
             string usuario = usuariotxt.Text.Trim();
             string clave = Clavetxt.Text;
 
-            //Este apartado es para comprovar que los campos no esten vacios 
-            if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrWhiteSpace(clave))
+            if (string.IsNullOrWhiteSpace(usuario) ||
+                string.IsNullOrWhiteSpace(clave))
             {
-                MessageBox.Show("No a ingresado nada, porfavor, rellene los campos", "Campos vacios", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "No ha ingresado nada, por favor, rellene los campos.",
+                    "Campos vacíos",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
                 return;
             }
 
             try
             {
+                int idUsuario;
+                string rol;
+
                 using (SqlConnection con = new SqlConnection(conexion))
                 {
                     con.Open();
 
-                    string consulta = @"select R.NombreRol from Usuarios U inner join Roles R ON U.IdRol = R.IdRol where U.Usuario = @usuario and U.Contrasena = @contrasena";
+                    string consulta = @"
+                SELECT U.IdUsuario, R.NombreRol
+                FROM Usuarios U
+                INNER JOIN Roles R ON U.IdRol = R.IdRol
+                WHERE U.Usuario = @usuario
+                AND U.Contrasena = @contrasena";
 
                     using (SqlCommand cmd = new SqlCommand(consulta, con))
                     {
-                        cmd.Parameters.Add("@usuario", System.Data.SqlDbType.VarChar).Value = usuario;
-                        cmd.Parameters.Add("@contrasena", System.Data.SqlDbType.VarChar).Value = clave;
+                        cmd.Parameters.Add("@usuario",
+                            System.Data.SqlDbType.VarChar).Value = usuario;
 
-                        object? resultado = cmd.ExecuteScalar();
+                        cmd.Parameters.Add("@contrasena",
+                            System.Data.SqlDbType.VarChar).Value = clave;
 
-                        if (resultado is not null)
+                        using (SqlDataReader lector = cmd.ExecuteReader())
                         {
-                            string? rol = resultado.ToString();
-
-                            if (string.IsNullOrWhiteSpace(rol))
+                            if (!lector.Read())
                             {
-                                MessageBox.Show("No se pudo obtener el rol del usuario.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                MessageBox.Show(
+                                    "Tu usuario o contraseña son incorrectos.",
+                                    "Acceso denegado",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error
+                                );
                                 return;
                             }
 
-                            MessageBox.Show(
-                                "Bienvenido " + usuario, "Acceso permitido", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                            //Se abre el menu principal dependiendo del rol del usuario
-                            MenuPrincipal menu = new MenuPrincipal(rol);
-
-                            this.Hide();
-
-                            menu.ShowDialog();
-
-                            this.Close();
-
-                            //Aca se abre el menu principal donde dependera del usuario que ingrese
-                        }
-                        else
-                        {
-                            MessageBox.Show(
-                                "Tu usuario o contraseña estan erroneos, revisa tus credenciales", "Acceso denegado", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            idUsuario = Convert.ToInt32(lector["IdUsuario"]);
+                            rol = lector["NombreRol"].ToString()!;
                         }
                     }
                 }
+
+                MessageBox.Show(
+                    "Bienvenido " + usuario,
+                    "Acceso permitido",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
+                MenuPrincipal menu = new MenuPrincipal(rol, idUsuario);
+
+                this.Hide();
+                menu.ShowDialog();
+                this.Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al conectar con la base de datos: " + ex.Message, "Error de conexión", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Error al conectar con la base de datos: " + ex.Message,
+                    "Error de conexión",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
             }
         }
-        
+
 
         private void Clavetxt_TextChanged(object sender, EventArgs e)
         {

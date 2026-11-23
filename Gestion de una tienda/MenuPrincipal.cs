@@ -12,9 +12,13 @@ namespace Gestion_de_una_tienda
 {
     partial class MenuPrincipal : Form
     {
-        public MenuPrincipal(string rol)
+        private int idUsuarioActual;
+
+        public MenuPrincipal(string rol, int idUsuario)
         {
             InitializeComponent();
+
+            idUsuarioActual = idUsuario;
 
             if (string.IsNullOrWhiteSpace(rol))
             {
@@ -63,6 +67,12 @@ namespace Gestion_de_una_tienda
         private void button3_Click(object sender, EventArgs e)
         {
             Categorias ventana = new Categorias();
+            ventana.ShowDialog();
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            Movimientos ventana = new Movimientos(idUsuarioActual);
             ventana.ShowDialog();
         }
     }
